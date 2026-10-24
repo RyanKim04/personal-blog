@@ -47,3 +47,6 @@ Choices the spec left open, and places where the spec and the mockups disagree (
 - **Home page is wider than the spec:** the container is 1280px (`--container-wide`) and the post list column goes up to 840px (the spec says 1120 and 700). Post pages keep the spec's 1120 container and 700px reading column.
 - **No Previous / All posts cards** at the end of a post (spec §5.4). A post ends with ∎, the thanks line, footnotes, then comments.
 - **The Next.js dev indicator is off** (`devIndicators: false`). It only ever showed in `npm run dev`.
+- **Site images live in `content/assets/`** (next to `content/site.ts`) and are imported there, so `next/image` resizes them and serves modern formats. Full-size originals sit in `content/assets/originals/`, which is gitignored: the iPhone original had GPS coordinates, and the web versions are re-encoded with no metadata.
+- **The home cover band uses a photo** (`site.cover`) instead of the graph-paper grid. It fades into the page with the same mask and is preloaded as the likely LCP image. Post pages keep the grid. The photo has blue sky, which breaks the spec's "no blue anywhere" rule; that was your explicit choice.
+- **The avatar** is a 384px square crop of the portrait, shown at 96px. It uses `alt=""` because the name is printed right below it.

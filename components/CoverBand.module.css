@@ -8,3 +8,9 @@
   mask-image: linear-gradient(to bottom, #000 var(--solid), transparent 100%);
 }
 .inner { position: relative; }
+.photo {
+  position: absolute; inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 var(--solid), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 var(--solid), transparent 100%);
+}
+.photoImg { object-fit: cover; object-position: 50% 58%; }

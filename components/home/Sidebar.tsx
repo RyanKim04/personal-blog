@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/content/site";
 import styles from "./home.module.css";
 
@@ -25,12 +26,7 @@ export function Sidebar() {
   return (
     <aside aria-label="About" className={styles.sidebar}>
       <div className={styles.profile}>
-        {p.avatar ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.avatar} alt="" width={96} height={96} className={styles.avatar} />
-        ) : (
-          <span aria-hidden="true" className={styles.avatar} />
-        )}
+        <Image src={p.avatar} alt="" width={96} height={96} placeholder="blur" className={styles.avatar} />
         <div className={styles.nameBlock}>
           <span className={styles.name}>{p.name}</span>
           <p className={styles.bio}>{p.bio}</p>

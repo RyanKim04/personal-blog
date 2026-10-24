@@ -12,7 +12,7 @@ export default async function Home() {
   const thumbnails = await loadThumbnails(posts);
   return (
     <>
-      <CoverBand fade={35}>
+      <CoverBand fade={35} image={site.cover}>
         <div className={`container container-wide ${styles.bandRow}`}>
           <h1 className={styles.blogName}>{site.name}</h1>
           <Mascot />

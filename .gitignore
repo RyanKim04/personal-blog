@@ -6,3 +6,6 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 blog-spec/
+
+# Full-size photo originals (may contain GPS metadata); only the web versions are committed.
+content/assets/originals/
