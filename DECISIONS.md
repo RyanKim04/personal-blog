@@ -36,17 +36,10 @@ Choices the spec left open, and places where the spec and the mockups disagree (
 - **Video** starts playback from JS after checking `prefers-reduced-motion`, rather than using the `autoplay` attribute, so reduced-motion readers never see it play before hydration. The poster's size sets the aspect ratio. Manim isn't installed here, so the fixture clip in `notebook-demo/media/` is a matplotlib render. For real Manim scenes, use `config.background_color = "#F7F6F2"`, `--text` (#1F1D1A) for strokes and `--accent` (#2F6B4F) for highlights.
 - **Fixture post `content/posts/notebook-demo/`** (draft) exercises every notebook output type and the Video component. Delete it whenever you like.
 
-## Phase 3: mascot
-- **Port:** `components/mascot/frog.ts` is `design/mascot.js` with the geometry, materials and poses unchanged. It's named `frog.ts` because `mascot.ts` next to `Mascot.tsx` collides on macOS's case-insensitive file system.
-- **three r186 vs. the r149 the model was tuned on:** color management is turned off, output is linear, and light intensities are multiplied by π, which reproduces r149's legacy lighting. A side-by-side render of r149 and r186 matched.
-- **Render loop:** draws step at about 12 fps. The `requestAnimationFrame` loop fully stops while the canvas is offscreen (IntersectionObserver) or the tab is hidden, instead of idling. Measured: 0 rAF calls per second offscreen. Under reduced motion it draws a single frame.
-- **Loading:** the canvas and button are in the server HTML at 224×224, so there's no layout shift. three.js loads after the `load` event plus `requestIdleCallback`, and evaluating three.js, building the scene and drawing the first frame (shader compile) run as separate tasks. The LCP element is text (measured LCP 1.9 s, CLS 0).
-- **Long-task caveat:** with software WebGL (headless Chrome's SwiftShader) the first draw is one ~1.7 s task at 4× CPU throttle. With a hardware GPU (Apple M4/Metal) there are no frog long tasks even at 4× throttle. If low-end devices matter, `failIfMajorPerformanceCaveat: true` on the renderer would skip the frog on software-only WebGL.
-
 ## Changes requested after review
 - **Home page is wider than the spec:** the container is 1280px (`--container-wide`) and the post list column goes up to 840px (the spec says 1120 and 700). Post pages keep the spec's 1120 container and 700px reading column.
 - **No Previous / All posts cards** at the end of a post (spec §5.4). A post ends with ∎, the thanks line, footnotes, then comments.
 - **The Next.js dev indicator is off** (`devIndicators: false`). It only ever showed in `npm run dev`.
 - **Site images live in `content/assets/`** (next to `content/site.ts`) and are imported there, so `next/image` resizes them and serves modern formats. Full-size originals sit in `content/assets/originals/`, which is gitignored: the iPhone original had GPS coordinates, and the web versions are re-encoded with no metadata.
-- **The home cover band uses a photo** (`site.cover`) instead of the graph-paper grid. It fades into the page with the same mask and is preloaded as the likely LCP image. Post pages keep the grid. The photo has blue sky, which breaks the spec's "no blue anywhere" rule; that was your explicit choice.
+- **No mascot and no cover photo** (spec §5.1, §7). Both were built, then removed at your request, along with the `three` dependency. The home cover band uses the graph-paper grid, like post pages. The approved mascot model is still in `design/mascot.js`.
 - **The avatar** is a 384px square crop of the portrait, shown at 96px. It uses `alt=""` because the name is printed right below it.
