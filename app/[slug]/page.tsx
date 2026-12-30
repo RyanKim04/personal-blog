@@ -26,7 +26,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return post ? { title: post.meta.title, description: post.meta.subtitle } : {};
+  if (!post) return {};
+  const { title, subtitle: description, date } = post.meta;
+  return { title, description, openGraph: { type: "article", url: `/${post.meta.slug}`, siteName: site.name, title, description, publishedTime: date } };
 }
 
 export default async function PostPage({ params }: Props) {

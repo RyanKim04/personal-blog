@@ -4,6 +4,7 @@ import avatar from "./assets/avatar.jpg";
 
 export const site = {
   name: "Ryan Kim",
+  url: "https://ryankim-blog.vercel.app", // used in link previews; change it with the domain
   // Ordered; `id` must match a post's `category` frontmatter.
   categories: [
     { id: "Statistics", label: "Statistics" },

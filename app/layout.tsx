@@ -6,8 +6,10 @@ import "./prose.css";
 import "./notebook.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s · ${site.name}` },
   description: site.profile.bio,
+  openGraph: { type: "website", url: "/", siteName: site.name },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
