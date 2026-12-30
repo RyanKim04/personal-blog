@@ -1,4 +1,4 @@
-// Site-wide content. Fill the [bracketed] placeholders before launch (SPEC §3).
+// Site-wide content (SPEC §3).
 // Site images live in content/assets/ and go through next/image (resized, modern formats).
 import avatar from "./assets/avatar.jpg";
 
@@ -7,22 +7,24 @@ export const site = {
   // Ordered; `id` must match a post's `category` frontmatter.
   categories: [
     { id: "Statistics", label: "Statistics" },
-    { id: "Machine learning", label: "Machine learning" },
+    { id: "ML Fundamentals", label: "ML Fundamentals" },
     { id: "Essay", label: "Essays" },
   ],
   profile: {
     name: "Ryan Kim",
-    bio: "[One or two lines on what you work on and what you write about.]",
+    bio: "Mathematics student at the University of Waterloo, and a data nerd.",
     avatar,
-    email: "[email@example.com]",
+    // Shown on the home page and at the end of every post. Hidden while empty.
+    email: "ryankimhs2004@gmail.com",
     links: [
-      { label: "GitHub", href: "#" },
-      { label: "LinkedIn", href: "#" },
+      { label: "GitHub", href: "https://github.com/RyanKim04" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/ryan-hs-kim/" },
     ],
     experience: [
-      { role: "[Role]", org: "[Company]", years: "[2024–now]" },
-      { role: "[Role]", org: "[Company]", years: "[2022–24]" },
+      { role: "Data Scientist", org: "Wealthsimple · Co-op", years: "2027" },
+      { role: "Data Analyst", org: "Super.com · Co-op", years: "2026" },
+      { role: "Data Analyst", org: "HOOPP · Co-op", years: "2024–2025" },
     ],
-    education: [{ role: "[Degree]", org: "[School]", years: "[2022]" }],
+    education: [{ role: "BMath, Statistics", org: "University of Waterloo", years: "2022–2027" }],
   },
-} as const;
+};

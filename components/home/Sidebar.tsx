@@ -35,7 +35,7 @@ export function Sidebar() {
           {p.links.map((l) => (
             <a key={l.label} href={l.href}>{l.label}</a>
           ))}
-          <a href={`mailto:${p.email}`}>Email</a>
+          {p.email && <a href={`mailto:${p.email}`}>Email</a>}
         </div>
       </div>
       <Section label="Experience" entries={p.experience} />

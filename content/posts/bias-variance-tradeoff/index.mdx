@@ -1,0 +1,103 @@
+---
+title: Bias-Variance Tradeoff
+subtitle: Overfitting, bias and variance, data splits, and cross-validation
+date: 2026-12-30
+category: ML Fundamentals
+status: published
+thumbnail: ./thumbnail.png
+---
+
+import DepthExplorer from "./DepthExplorer";
+import LeakageChart from "./LeakageChart";
+import { BiasVarianceTargets, DataSplit, FoldDiagram } from "./Charts";
+
+## Overfitting and Underfitting
+
+A deep enough decision tree can get all training points right, but the same regions can misclassify and perform badly on new points.
+
+<Figure>
+  <DepthExplorer />
+</Figure>
+
+At depth 11, the tree was able to draw regions classifying perfectly, but new points don't follow them. This is **overfitting**, while a depth-1 tree is too simple for either panel, which is **underfitting**.
+
+## Bias and variance
+
+Suppose you collect a fresh set of some points, train again, fit a model, and repeat that for many times. The models can be wrong in two ways.
+
+- **Bias.** The models make the same mistake every time. A depth-1 tree can't draw a curve, whichever points it sees.
+- **Variance.** Each model makes different mistakes. A deep tree changes shape when a few points change.
+
+Each dot below is one of those models, and the bullseye is the right answer.
+
+<Figure>
+  <BiasVarianceTargets />
+</Figure>
+
+A depth-1 tree is like the bottom left (highly biased, low variance), and a deep tree is like the top right (low bias, high variance). As the tree gets deeper, bias goes down and variance goes up. This is the **bias-variance tradeoff**.
+
+In regression with squared error, the expected error on new data is the sum of three parts:
+
+$$
+\text{Expected Error} = \text{Bias}^2 + \text{Variance} + \text{Irreducible Error}
+$$
+
+Irreducible error is noise in the data, which no model can remove. Classification accuracy doesn't split up this neatly, but the same tradeoff applies.
+
+A common shortcut says that low bias means low training error. The two often move together, but they are different. Bias describes the average model over many training sets, so you can't measure it from one training run. In practice you compare training error with validation error.
+
+| Training error | Validation error | Likely problem | Try first |
+|---|---|---|---|
+| High | About the same | Underfitting | Better features, a more flexible model, less regularization |
+| Low | Much higher | Overfitting | More data, a simpler model, more regularization |
+| Low | Low | None visible | Check for leakage, then use the test set |
+
+## Training, validation and test sets
+
+To catch overfitting, hold back some of your data. Each part has one job.
+
+<Figure>
+  <DataSplit />
+</Figure>
+
+Why not stop at validation? Imagine a room full of people guessing coin flips. Someone will get almost all of them right, but only by luck. Ask that person to guess again, and they'll be right about half the time.
+
+Picking the model with the best validation score works the same way. Part of that score is skill and part is luck, and the more models you try, the more luck you pick up. The test set is the second round of guessing. You didn't choose the model based on that score, so it's an unbiased estimate.
+
+Be careful with random splits. If you're predicting the future, train on the past. If one customer has many rows, keep them all in the same set.
+
+## Cross-validation
+
+But using just one validation set can be lucky or unlucky. Your choice of validation set whether it is randomly split or not may be a good representation of your data or not. Hence, we consider Cross-validation which takes turns instead. You still set the test set aside first, then split the rest into five folds (or your choice), and each fold gets one round as the validation set.
+
+<Figure>
+  <FoldDiagram />
+</Figure>
+
+The average is a score for the configuration, and it doesn't give you a final model. Pick the configuration (ex. tree of depth 3) with the best average, combine the five folds, and train one new model on all of that data. Then evaluate it once on the test set.
+
+Isn't it cheating to train on the validation folds? No, because you've finished choosing. You held them out to compare configurations fairly, and that comparison is over. Just don't report a validation score for the new model, since it has now seen that data.
+
+However, the downside with cross validation is that it could be computationally heavy when you have a massive amount of data since you have to train 5 times per configuration.
+
+## Data leakage
+
+Imagine a student who saw the exam questions while studying. They get a great score, and it tells you nothing about what they know. **Data leakage** is the same thing for a model. Something from the held-out data gets into training, so the validation score looks better than it should.
+
+Let's leak some data on purpose. Take the kind of tree from the first section, and copy some of the validation points into its training set. Here is the accuracy as more and more of them are copied.
+
+<Figure>
+  <LeakageChart />
+</Figure>
+
+The validation score climbs to 100%, but the score on new points doesn't improve. The model didn't get any better. It had just seen the answers.
+
+Real leaks are harder to spot. The same customer might appear in both sets. Or you might scale the data or pick features before splitting, i.e. using FULL data containing both training and validation data points, which lets the validation data influence training.
+
+## How to reduce overfitting
+
+- **Get more data to train on.** If validation error is still falling as you add data, more will probably help.
+- **Use a simpler model.** Try a shallower tree or fewer features.
+- **Regularize.** Penalize large weights with L1 or L2.
+- **Stop early.** Stop training when validation loss hasn't improved for a while.
+- **Average models.** A random forest averages many deep trees, which lowers variance.
