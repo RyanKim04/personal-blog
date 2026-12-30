@@ -1,0 +1,28 @@
+.editing [data-edit-source] { cursor: text; border-radius: 4px; }
+.editing [data-edit-source]:hover { background: var(--accent-tint); box-shadow: 0 0 0 6px var(--accent-tint); }
+
+.host { flex: 1 1 auto; min-width: 0; margin: 0; }
+.host textarea {
+  display: block; width: calc(100% + 24px); margin: -9px -12px 0; padding: 8px 11px; overflow: hidden; resize: none;
+  border: 1px solid var(--accent); border-radius: 8px; background: var(--card);
+  font: inherit; letter-spacing: inherit; color: inherit;
+}
+.host textarea:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-tint); }
+.host .latex { margin-top: 0; font-family: var(--mono); font-size: 15px; line-height: 1.6; }
+.preview { min-height: 1em; }
+.foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px;
+  font-family: var(--sans); font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--text-2);
+}
+
+.bar {
+  position: fixed; right: 20px; bottom: 20px; z-index: 10; display: flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 13px; color: var(--text-2);
+}
+.bar > span { max-width: 360px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.bar button, .foot button {
+  min-height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text); font-size: 13px; cursor: pointer;
+}
+.bar button:last-child, .foot button:first-child { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.bar button:disabled, .foot button:disabled { opacity: 0.6; cursor: default; }

@@ -41,7 +41,7 @@
 .prose > .nb-markdown:first-child > .section-head:first-child { margin-top: 0; }
 
 /* Power-curve figure (reference interactive figure) */
-.power { display: flex; flex-direction: column; gap: 12px; }
+.power { display: flex; flex-direction: column; gap: 12px; font-family: var(--sans); line-height: 1.5; }
 .power-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
 .power-label { font-size: 15px; font-weight: 500; }
 .power-var { font-family: var(--serif); font-size: 17px; }
@@ -63,3 +63,29 @@
   background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center;
 }
 .video-play:hover { background: var(--accent-hover); }
+.chart-key { justify-content: flex-start; gap: 4px 20px; }
+.power-replay {
+  min-height: 32px; margin: -6px 0 -6px auto; padding: 0; border: none; background: none;
+  color: var(--accent); font-family: var(--sans); font-size: 14px; cursor: pointer;
+}
+.power-replay:hover { color: var(--accent-hover); text-decoration: underline; }
+.chart-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 7px; }
+
+/* Editable Python that runs in the browser */
+.run-py-actions { display: flex; gap: 8px; }
+.run-py button {
+  min-height: 32px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text); font-family: var(--sans); font-size: 13px; cursor: pointer;
+}
+.run-py .run-py-run { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.run-py .run-py-run:hover { background: var(--accent-hover); }
+.run-py textarea {
+  display: block; width: 100%; margin: 0; padding: 18px 20px; border: none; resize: none;
+  max-height: 400px; background: var(--panel); color: var(--text); overflow: auto; white-space: pre;
+  font-family: var(--mono); font-size: 13.5px; line-height: 1.7; tab-size: 4;
+}
+.run-py textarea:focus-visible { outline-offset: -2px; }
+.run-py-output { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.run-py-output[hidden] { display: none; }
+.run-py-output img { width: 100%; height: auto; border-radius: 0; }
+@media (max-width: 600px) { .run-py textarea { font-size: 16px; } } /* stops iOS zooming in on focus */

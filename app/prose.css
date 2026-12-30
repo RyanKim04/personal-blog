@@ -35,6 +35,11 @@
 }
 .prose pre code { font-family: inherit; display: grid; }
 
+/* Tables */
+.prose > table { display: block; overflow-x: auto; border-collapse: collapse; font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.prose > table th, .prose > table td { padding: 10px 16px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prose > table th { color: var(--text-3); font-weight: 500; }
+
 /* Math */
 .prose .katex { font-size: 1.08em; }
 .prose .katex-display { margin: 0; padding: 12px 0; overflow-x: auto; overflow-y: hidden; }
@@ -65,7 +70,7 @@
 }
 
 /* Figures */
-.figure { display: flex; flex-direction: column; gap: 10px; }
+.figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .figure figcaption { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--text-2); }
 @media (min-width: 961px) {
   .figure-wide { width: min(960px, calc(100% + 80px + max(0px, (100vw - 1120px) / 2))); }

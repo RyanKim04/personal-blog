@@ -10,6 +10,14 @@ import styles from "@/components/post/post.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// The editor and its import disappear from production builds.
+const InlineEditor =
+  process.env.NODE_ENV === "development" && process.env.BLOG_EDITOR === "1"
+    ? (await import("@/components/dev/InlineEditor")).InlineEditor
+    : null;
+const editField = (field: string, value: string) =>
+  InlineEditor ? { "data-edit-field": field, "data-edit-source": value } : {};
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -32,6 +40,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
+      {InlineEditor && <InlineEditor key={slug} slug={slug} />}
       <CoverBand fade={30}>
         <div className="container">
           <div className={styles.topRow}>
@@ -46,8 +55,8 @@ export default async function PostPage({ params }: Props) {
                 <span>{formatMonthYear(meta.date)}</span>
                 {showStatus && <span className="status-label">{meta.status}</span>}
               </div>
-              <h1 className={styles.title}>{meta.title}</h1>
-              {meta.subtitle && <p className={styles.subtitle}>{meta.subtitle}</p>}
+              <h1 className={styles.title} {...editField("title", meta.title)}>{meta.title}</h1>
+              {meta.subtitle && <p className={styles.subtitle} {...editField("subtitle", meta.subtitle)}>{meta.subtitle}</p>}
               <div className={styles.byline}>
                 <span className={styles.author}>{site.profile.name}</span>
                 <span aria-hidden="true" className={styles.dot} />
@@ -68,14 +77,9 @@ export default async function PostPage({ params }: Props) {
             <div className="post-end">
               <span aria-hidden="true" className="post-end-mark">∎</span>
               <p>
-                Thanks for reading. Spot a mistake? <a href={`mailto:${site.profile.email}`}>Tell me</a>.
+                Thanks for reading.{site.profile.email && <> Spot a mistake? <a href={`mailto:${site.profile.email}`}>Tell me</a>.</>}
               </p>
             </div>
-            <section id="comments" aria-labelledby="comments-title" className={styles.comments}>
-              <h2 id="comments-title" className={styles.commentsTitle}>Comments</h2>
-              {/* giscus mounts here in Phase 5. */}
-              <div className={styles.commentsSlot}>Comments load here. Readers sign in with GitHub to reply.</div>
-            </section>
           </article>
         </div>
       </div>

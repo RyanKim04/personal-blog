@@ -3,6 +3,7 @@ import { Callout } from "@/components/mdx/Callout";
 import { Eq } from "@/components/mdx/Eq";
 import { Figure, WideFigure } from "@/components/mdx/Figure";
 import { PullQuote } from "@/components/mdx/PullQuote";
+import { RunPython } from "@/components/mdx/RunPython";
 import { Video } from "@/components/mdx/Video";
 import { Notebook } from "@/components/notebook/Notebook";
 import { NotebookCell } from "@/components/notebook/NotebookCell";
@@ -27,6 +28,7 @@ const components: MDXComponents = {
   Figure,
   WideFigure,
   PullQuote,
+  RunPython,
   Video,
   Notebook,
   NotebookCell,

@@ -18,6 +18,7 @@
   --chart-ref: #a8a194;
   --chart-axis: #d6d0c4;
   --dot: #c9c2b5;
+  --chart-2: #dc9a45; /* second data series, next to --accent */
 
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --sans: -apple-system, system-ui, "Segoe UI", sans-serif;
