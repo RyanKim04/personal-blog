@@ -44,6 +44,7 @@
 .prose .katex { font-size: 1.08em; }
 .prose .katex-display { margin: 0; padding: 12px 0; overflow-x: auto; overflow-y: hidden; }
 .prose .katex-display > .katex { font-size: 1.4em; }
+@media (max-width: 600px) { .prose .katex-display > .katex { font-size: 1.05em; } }
 .eq { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .eq-spacer, .eq-num { flex: none; width: 32px; }
 .eq-body { flex: 1 1 auto; min-width: 0; }

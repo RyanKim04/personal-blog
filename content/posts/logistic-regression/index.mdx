@@ -1,0 +1,230 @@
+---
+title: Logistic Regression
+subtitle: Maximum likelihood, decision boundaries, and softmax
+date: 2026-12-30
+category: ML Fundamentals
+status: published
+thumbnail: ./thumbnail.png
+---
+
+import { CrossEntropy, LikelihoodFit, LineVsSigmoid, Steepness } from "./CurveFigures";
+import Boundary3D from "./Boundary3D";
+import { SoftmaxMap, SoftmaxSteps, ThresholdBoundary } from "./PlaneFigures";
+
+## Logistic regression and binary classification
+
+Suppose we want to predict whether a student passes an exam from the hours they studied. We could fit a straight line to the 0s and 1s like on the left, but a line can go well below and above 0 and 1 which is unnecessary for binary classification. Instead, we fit a **logistic regression** where things get bounded between 0 and 1.
+
+<Figure>
+  <LineVsSigmoid />
+</Figure>
+
+**Logistic regression** is simply a linear regression wrapped in a **sigmoid** function. We first calculate the score z and pass that to sigmoid function $\sigma(z)$ to turn the score into a number between 0 and 1 which can translate into a probability.
+
+$$
+\begin{aligned}
+z &= wx + b \\
+p &= \sigma(z) = \frac{1}{1 + e^{-z}}
+\end{aligned}
+$$
+
+A score of 0 gives a probability of 0.5. The weight $w$ controls how steep the curve is, and $b$ shifts it left or right.
+
+A steep curve means that a small difference in $x$ makes a large difference in the prediction. Suppose one student studied 4.5 hours and another studied 5.5 hours.
+
+<Figure>
+  <Steepness />
+</Figure>
+
+With a small $w$, both students are close to a coin flip. With a large $w$, the model is fairly sure that one fails and the other passes.
+
+This doesn't mean a larger $w$ is better. In our data, one student passed with about three hours and another failed with six. A very steep curve would be almost certain about both of them, and wrong both times. The curve should only be as steep as the data supports.
+
+With many features, each one has its own weight, and the prediction is more sensitive to the features with larger weights.
+
+### Reading the weights
+
+In linear regression, one more hour adds $w$ to the prediction. In logistic regression, it adds $w$ to the **log-odds**, which is hard to picture. So we look at $e^w$ instead, called the **odds ratio**.
+
+<Callout>
+
+If $x$ goes up by 1 and nothing else changes, the odds are multiplied by $e^w$.
+
+</Callout>
+
+The odds are the chance of passing divided by the chance of failing. Odds of 3 mean that 3 students pass for every 1 who fails, which is a 75% chance.
+
+Suppose the model uses two features:
+
+- **Hours studied, $w = 1.1$.** Since $e^{1.1} \approx 3$, each extra hour triples the odds of passing.
+- **Classes missed, $w = -0.7$.** Since $e^{-0.7} \approx 0.5$, each missed class cuts the odds in half.
+
+Tripling the odds doesn't triple the chance. A student at 50% who keeps studying goes to 75%, then 90%, then 96%.
+
+### Where $e^w$ comes from
+
+Divide $p$ by $1-p$, and only $e^z$ is left:
+
+$$
+\begin{aligned}
+p &= \frac{1}{1+e^{-z}} = \frac{e^z}{1+e^z} \\[6pt]
+1-p &= \frac{1}{1+e^z} \\[6pt]
+\text{odds} &= \frac{p}{1-p} = e^z
+\end{aligned}
+$$
+
+One more hour changes the score from $z$ to $z + w$, and $e^{z+w} = e^z \cdot e^w$. Taking the log of the odds gives back $z$, which is why the score is also called the log-odds.
+
+## Maximum likelihood and cross-entropy
+
+Every choice of $w$ and $b$ gives a different curve, so we need a way to compare them. For each curve, we ask how likely it makes the results we actually saw. This is the **likelihood**, and **maximum likelihood estimation** (MLE) picks the curve where it is the highest.
+
+Take three students and two curves:
+
+| Student | Result | Curve A predicts | Curve B predicts |
+|---|---|---|---|
+| 1 | Passed | 90% pass | 60% pass |
+| 2 | Passed | 80% pass | 50% pass |
+| 3 | Failed | 30% pass, 70% fail | 60% pass, 40% fail |
+| **Likelihood** | | 0.9 × 0.8 × 0.7 = **0.50** | 0.6 × 0.5 × 0.4 = **0.12** |
+
+For each student we take the probability of what really happened (passing for 1 and 2, failing for 3) and multiply them. This assumes that the students don't affect each other. Curve A has the higher likelihood, so we prefer A.
+
+MLE does the same with all the students, and looks for the curve with the highest likelihood. Each line below is the gap between the prediction and what really happened.
+
+<Figure>
+  <LikelihoodFit />
+</Figure>
+
+The curve starts flat and predicts 50% for everyone. As it bends, most of the gaps get shorter and the likelihood goes up. A few gaps stay long, because some students passed with fewer hours than others who failed.
+
+### Cross-entropy
+
+The likelihood above is tiny because it multiplies 24 probabilities. With thousands of students, it becomes too small for a computer to store. Hence we take the log, which turns the product into a sum, and flip the sign so that lower is better. For each student, this gives the **cross-entropy** loss, or log loss:
+
+$$
+\text{loss} = -y\log p - (1-y)\log(1-p)
+$$
+
+Here $p$ is the predicted chance of passing, and $y$ is 1 for a pass and 0 for a fail. Only one term is left for each student: $-\log p$ if they passed, and $-\log(1-p)$ if they failed.
+
+<Figure>
+  <CrossEntropy />
+</Figure>
+
+Suppose the model gives a student a 90% chance of passing. If they pass, the loss is close to 0. If they fail, the loss is more than 20 times larger, so cross-entropy punishes confident mistakes the most.
+
+The loss for the whole model is the average over all students. A low cross-entropy means a high likelihood, so we find the parameters $w$ and $b$ by minimizing the cross-entropy.
+
+### Finding the best curve
+
+Unlike linear regression, there is no closed-form formula for the best $w$ and $b$. We search for them with a method like gradient descent, and since the loss is convex, the search can't get stuck in a bad local minimum.
+
+There is one exception. If the classes can be separated perfectly, a larger $w$ always gives a lower loss, so the weights keep growing and there is no best curve. Adding a penalty on large weights (L2 regularization) fixes this, and scikit-learn does it by default.
+
+## Decision boundary
+
+The model gives a probability, but we often need a yes or no. The usual rule is to predict class 1 when $p \ge 0.5$, which is the same as $z \ge 0$. The line between the two predictions is the **decision boundary**.
+
+Take two classes, circles (0) and triangles (1), with one feature on each axis. Darker green means a higher probability of being a triangle, and the black points are the mistakes.
+
+<Figure>
+  <ThresholdBoundary />
+</Figure>
+
+The sigmoid is curved, so why is the boundary straight? Suppose the score is $z = x_1 + x_2 - 5$. A probability of 0.5 means $z = 0$, so the boundary is $x_1 + x_2 = 5$, which is a straight line. The curve of the sigmoid only shows up in how the color changes as we move away from the line.
+
+A higher threshold needs a higher score. For example, a threshold of 0.73 means $z = 1$, so the boundary becomes $x_1 + x_2 = 6$. This is why the line moves but never rotates when you move the slider.
+
+A threshold of 0.5 makes sense when both kinds of mistake cost the same. In cancer screening, missing a patient is usually worse than a false alarm, so we would use a lower threshold.
+
+If the classes need a curved boundary, we can add squared features such as $x_1^2$ to the score.
+
+## Softmax and multi-class classification
+
+So far we've been looking at binary classification. For multi-class classification using logistic regression, we can utilize what's called **Softmax**. With more than two classes, each class gets its own weights and its own score. **Softmax** turns the scores into probabilities:
+
+$$
+p_k = \frac{e^{z_k}}{\sum_{j} e^{z_j}}
+$$
+
+The exponential makes every score positive, and dividing by the total makes them add up to 1.
+
+<Figure>
+  <SoftmaxSteps />
+</Figure>
+
+In the map below, the three scores depend on where the point is. Drag it to see how the probabilities change.
+
+<Figure>
+  <SoftmaxMap />
+</Figure>
+
+We predict the class with the highest probability, which is the one with the highest score.
+
+## Example with three features
+
+Now say we attempt to do a binary classification with 3 feature data using logistic regression. We have 300 students, with the hours they studied, the classes they missed, and the hours they slept before the exam. We keep 100 of them aside as a test set.
+
+<NotebookCell src="./example.ipynb" cell={1} />
+
+### Fitting the model
+
+Each feature gets its own weight. With $x_1$ for hours, $x_2$ for classes missed and $x_3$ for sleep, the score is:
+
+$$
+z = w_1x_1 + w_2x_2 + w_3x_3 + b
+$$
+
+We start with every weight at 0 and use gradient descent to lower the cross-entropy. At each step we need the slope of the loss for each weight, which has a simple form:
+
+$$
+\begin{aligned}
+\frac{\partial\,\text{loss}}{\partial w_j} &= \frac{1}{m}\sum_{i=1}^{m}(p_i - y_i)\,x_{ij} \\
+\frac{\partial\,\text{loss}}{\partial b} &= \frac{1}{m}\sum_{i=1}^{m}(p_i - y_i)
+\end{aligned}
+$$
+
+Here $p_i - y_i$ is the gap between the prediction and what really happened for student $i$. We move each weight a small step against its slope, and repeat.
+
+<NotebookCell src="./example.ipynb" cell={2} />
+
+In practice we let scikit-learn do this. Its weights are slightly smaller because of the L2 penalty it adds by default.
+
+<NotebookCell src="./example.ipynb" cell={3} />
+
+### Reading the result
+
+The weights are easier to read as odds ratios, $e^w$.
+
+<NotebookCell src="./example.ipynb" cell={4} />
+
+If the other two features stay the same, one more hour of studying multiplies the odds of passing by about 2.8, one more missed class cuts them to a third, and one more hour of sleep multiplies them by about 1.8.
+
+Then we check the model on the 100 students it has never seen, with a threshold of 0.5. Accuracy is the share of correct predictions.
+
+<NotebookCell src="./example.ipynb" cell={5} />
+
+### The boundary in 3D
+
+With two features the boundary was a line. With three it is a plane, and it is still where $z = 0$. Drawing it through the training data gives this:
+
+<Figure>
+  <Boundary3D />
+</Figure>
+
+We can see that students who missed more classes had to study longer to pass.
+
+### Predicting new students
+
+Now suppose two new students come in. Both studied 5 hours and slept 7, but one missed 3 classes and the other missed 6. We calculate the score with the weights we found and pass it to the sigmoid.
+
+<NotebookCell src="./example.ipynb" cell={6} />
+
+The first student has an 81% chance of passing, so we predict a pass (1). The second has only 13%, so we predict a fail (0).
+
+With the scikit-learn model, `predict_proba` gives the probabilities and `predict` gives the classes. The second column of `predict_proba` is the chance of passing.
+
+<NotebookCell src="./example.ipynb" cell={7} />
+
+The predictions are the same. The probabilities are slightly different because of the L2 penalty.
