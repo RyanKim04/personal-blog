@@ -5,15 +5,13 @@ import avatar from "./assets/avatar.jpg";
 export const site = {
   name: "Ryan Kim",
   url: "https://ryankim-blog.vercel.app", // used in link previews; change it with the domain
-  // Ordered; `id` must match a post's `category` frontmatter.
+  // Ordered; `id` must match a post's `category` frontmatter. Add one when its first post is ready.
   categories: [
-    { id: "Statistics", label: "Statistics" },
     { id: "ML Fundamentals", label: "ML Fundamentals" },
-    { id: "Essay", label: "Essays" },
   ],
   profile: {
     name: "Ryan Kim",
-    bio: "Mathematics student at the University of Waterloo, and a data nerd.",
+    bio: "Mathematics student at the University of Waterloo.",
     avatar,
     // Shown on the home page and at the end of every post. Hidden while empty.
     email: "ryankimhs2004@gmail.com",
