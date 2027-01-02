@@ -1,6 +1,6 @@
 import styles from "./CoverBand.module.css";
 
-// Graph-paper band that fades out toward the bottom (SPEC §5).
+// Graph-paper band that fades out toward the bottom.
 export function CoverBand({ fade, children }: { fade: 30 | 35; children: React.ReactNode }) {
   const mask = { "--solid": `${fade}%` } as React.CSSProperties;
   return (

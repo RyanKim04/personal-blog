@@ -10,7 +10,7 @@ type Props = {
   label?: string; // accessible description of the animation
 };
 
-// Manim renders: autoplay muted loop, or poster + play button under reduced motion (SPEC §6).
+// Manim renders: autoplay muted loop, or poster + play button under reduced motion.
 export function Video({ src, poster, label }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reduced, setReduced] = useState(false);

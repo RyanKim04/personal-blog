@@ -1,4 +1,4 @@
-/* Notebook cards (SPEC §6): white card, header strip, code on panel, outputs below. */
+/* Notebook cards: white card, header strip, code on panel, outputs below. */
 .nb-card {
   margin: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
   background: var(--card); font-family: var(--sans); font-size: 15px; line-height: 1.5;
@@ -67,7 +67,6 @@
 .softmax-bars strong { font-weight: 500; }
 .power-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 14px; color: var(--text-2); }
 .power-foot strong { color: var(--text); font-weight: 600; }
-.power-alpha { font-family: var(--mono); font-size: 12px; }
 
 /* Video (Manim) */
 .video { position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }

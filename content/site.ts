@@ -1,4 +1,4 @@
-// Site-wide content (SPEC §3).
+// Site-wide content.
 // Site images live in content/assets/ and go through next/image (resized, modern formats).
 import avatar from "./assets/avatar.jpg";
 

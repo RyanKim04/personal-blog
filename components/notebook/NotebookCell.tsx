@@ -9,7 +9,7 @@ type Props = {
   children?: React.ReactNode;
 };
 
-// One cell of a notebook, rendered at build time as a card (SPEC §6).
+// One cell of a notebook, rendered at build time as a card.
 export async function NotebookCell({ src, srcName = "notebook.ipynb", cell, children }: Props) {
   const c = await renderCodeCell(src, cell);
   return (

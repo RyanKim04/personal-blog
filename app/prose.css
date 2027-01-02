@@ -1,4 +1,4 @@
-/* Article body and MDX components (SPEC §4, §6). */
+/* Article body and MDX components. */
 .prose {
   display: flex; flex-direction: column; gap: 22px;
   font-family: var(--serif); font-size: 19px; line-height: 1.8;
